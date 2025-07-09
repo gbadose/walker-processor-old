@@ -1,0 +1,12 @@
+[
+  {
+    "source": "Amazon",
+    "item_name": "Echo Dot",
+    "model": "4th Gen",
+    "year": 2024,
+    "serial_number": "AMZ123456",
+    "date_purchased": "2024-07-01",
+    "order_number": "ORD-AMZ-001",
+    "delivery_date": "2024-07-03"
+  }
+]

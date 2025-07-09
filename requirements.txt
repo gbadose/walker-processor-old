@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+requests
+sqlalchemy
+asyncpg
+aiohttp
+jinja2
+loguru
+google-api-python-client
+google-auth
+google-auth-oauthlib
+
