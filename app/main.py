@@ -1,11 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import asyncio
+from app.db.database import engine, Base
 from app.models import ItemRecord
 from app.services import amazon, dell, verizon, viewpoint
 from app.config import USE_MOCK
-
+from app.api import records
 
 app = FastAPI(title="Processor Walker")
+app.include_router(records.router)
 
 
 # Allow local frontend
@@ -33,3 +36,9 @@ async def run_etl():
 
     # Save each record with status PENDING database
     return {"processed": len(records)}
+
+
+@app.on_event("startup")
+async def startup():
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)

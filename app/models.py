@@ -11,7 +11,7 @@ class ItemRecord(BaseModel):
     serial_number: str
     date_purchased: date
     order_number: Optional[str] = None
-    delivery_date: Optional[date] = None
+    delivery_date: date
 
 
 class RecordInDB(ItemRecord):

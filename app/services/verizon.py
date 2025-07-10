@@ -1,5 +1,5 @@
 from app.models import ItemRecord
-from utils.common import load_mock_data
+from app.utils.common import load_mock_data
 
 
 def fetch_orders(use_mock: bool) -> list[ItemRecord]:
