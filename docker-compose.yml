@@ -10,24 +10,35 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: purchases_db
+      POSTGRES_DB: purchase_db   # unified name from new compose
     volumes:
-      - pg_data:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/data
 
-  web:
+  backend:
     build: .
     container_name: processor_walker_app
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     volumes:
-      - .:/code
-      - ./.env.docker:/code/.env.docker
-      - ./.env:/code/.env
+      - ./app:/app
+      - ./.env.docker:/app/.env.docker   
+      - ./.env:/app/.env                 
     ports:
       - "8000:8000"
+    environment:
+      - ENV=docker                     
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@db:5432/purchase_db
     depends_on:
       - db
-    environment:
-      - ENV=docker
+
+  frontend:
+    build: ./app/frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
 
 volumes:
-  pg_data:
+  pgdata:
+
+
+
