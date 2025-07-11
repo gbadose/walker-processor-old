@@ -10,11 +10,19 @@ const API = "http://localhost:8000/records/";
 export default function App() {
   const [records, setRecords] = useState<any[]>([]);
   const [tab, setTab] = useState("Amazon");
-  const [theme, setTheme] = useState<"light"|"dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    return (localStorage.getItem("theme") as "light" | "dark") || "light";
+  });
 
   useEffect(() => {
     fetch(API).then(r=>r.json()).then(setRecords).catch(console.error);
   }, []);
+
+  // toggle the `dark` class on the html element so Tailwind dark mode works
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   const handle = (id:number, status:string) => {
     fetch(`${API}${id}/status?status=${status}&decision_by=frontend`, { method: "PUT" })
@@ -25,11 +33,17 @@ export default function App() {
 
   const filtered = records.filter(r=>r.source===tab);
   return (
-    <div className={theme==="dark"?"dark bg-zinc-900 text-white min-h-screen":"bg-white text-black min-h-screen"}>
-      <header className="flex justify-between items-center p-4 border-b shadow">
-        <h1 className="text-xl font-bold">📦 Records Dashboard</h1>
-        <Button variant="ghost" onClick={()=>setTheme(t=>t==="light"?"dark":"light")}>
-          {theme==="light"?<Moon size={18}/> : <Sun size={18}/>}
+    <div
+      className="font-geek min-h-screen bg-white text-black dark:bg-zinc-900 dark:text-white transition-colors"
+    >
+      <header
+        className="flex justify-end items-center p-4 border-b shadow bg-primary dark:bg-gray-800 text-white"
+      >
+        <Button
+          variant="ghost"
+          onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
+        >
+          {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
         </Button>
       </header>
 
