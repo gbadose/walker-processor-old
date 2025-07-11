@@ -3,12 +3,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap');
+
 body {
     margin: 0;
-    font-family: system-ui, sans-serif;
+    font-family: 'Fira Code', system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .dark body {
     background-color: #121212;
-    color: white;
+    color: #f1f5f9;
 }

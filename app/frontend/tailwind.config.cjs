@@ -6,6 +6,9 @@ module.exports = {
       colors: {
         primary: "#007BB8",
         lightgray: "#f3f3f3"
+      },
+      fontFamily: {
+        geek: ['"Fira Code"', 'monospace']
       }
     }
   },

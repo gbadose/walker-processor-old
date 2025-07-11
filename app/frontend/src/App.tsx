@@ -25,11 +25,22 @@ export default function App() {
 
   const filtered = records.filter(r=>r.source===tab);
   return (
-    <div className={theme==="dark"?"dark bg-zinc-900 text-white min-h-screen":"bg-white text-black min-h-screen"}>
-      <header className="flex justify-between items-center p-4 border-b shadow">
-        <h1 className="text-xl font-bold">📦 Records Dashboard</h1>
-        <Button variant="ghost" onClick={()=>setTheme(t=>t==="light"?"dark":"light")}>
-          {theme==="light"?<Moon size={18}/> : <Sun size={18}/>}
+    <div
+      className={
+        theme === "dark"
+          ? "dark bg-zinc-900 text-white min-h-screen"
+          : "bg-white text-black min-h-screen"
+      }
+    >
+      <header
+        className="flex justify-between items-center p-4 border-b shadow bg-primary dark:bg-gray-800 text-white"
+      >
+        <h1 className="text-xl font-bold font-geek">HEADER PLACEHOLDER</h1>
+        <Button
+          variant="ghost"
+          onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
+        >
+          {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
         </Button>
       </header>
 
