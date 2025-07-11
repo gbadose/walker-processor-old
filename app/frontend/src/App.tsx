@@ -28,14 +28,13 @@ export default function App() {
     <div
       className={
         theme === "dark"
-          ? "dark bg-zinc-900 text-white min-h-screen"
-          : "bg-white text-black min-h-screen"
+          ? "dark font-geek bg-zinc-900 text-white min-h-screen"
+          : "font-geek bg-white text-black min-h-screen"
       }
     >
       <header
-        className="flex justify-between items-center p-4 border-b shadow bg-primary dark:bg-gray-800 text-white"
+        className="flex justify-end items-center p-4 border-b shadow bg-primary dark:bg-gray-800 text-white"
       >
-        <h1 className="text-xl font-bold font-geek">HEADER PLACEHOLDER</h1>
         <Button
           variant="ghost"
           onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
