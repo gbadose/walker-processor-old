@@ -31,11 +31,14 @@ services:
       - db
 
   frontend:
-    build: ./app/frontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
     ports:
-      - "3000:80"
+      - "3000:8080"
     depends_on:
       - backend
+    restart: always
 
 volumes:
   pgdata:
