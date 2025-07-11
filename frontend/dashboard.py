@@ -1,14 +1,18 @@
 from nicegui import ui
 import httpx
+import os
+import asyncio
 
-API_URL = "http://backend:8000/records/"
+API_URL = os.getenv("API_URL", "http://localhost:8000/records/")
 
 
 def show_dashboard():
     with ui.header().classes('items-center justify-between'):
         ui.label("📦 Records Dashboard").classes('text-2xl font-bold')
-        ui.toggle(['Light', 'Dark'], value='Dark').on_change(lambda e: ui.dark_mode(
-        ).enable() if e.value == 'Dark' else ui.dark_mode().disable())
+        ui.toggle(['Light', 'Dark'], value='Dark').on_change(
+            lambda e: ui.dark_mode().enable()
+            if e.value == 'Dark' else ui.dark_mode().disable()
+        )
 
     tabs = ['Amazon', 'Dell', 'Verizon', 'Returned']
     tab_value = ui.state('Amazon')
@@ -69,4 +73,4 @@ def show_dashboard():
             await client.put(f"{API_URL}{record_id}/status", params={'status': status, 'decision_by': 'frontend'})
         await refresh_records()
 
-    refresh_records()
+    asyncio.create_task(refresh_records())
