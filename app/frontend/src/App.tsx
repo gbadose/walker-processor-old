@@ -33,9 +33,9 @@ export default function App() {
       }
     >
       <header
-        className="flex justify-between items-center p-4 border-b shadow bg-primary dark:bg-gray-800 text-white"
+        className="flex justify-between items-center p-4 border-b shadow bg-blue-600 dark:bg-gray-800 text-white"
       >
-        <h1 className="text-xl font-bold font-geek">HEADER PLACEHOLDER</h1>
+        <h1 className="text-xl font-bold font-geek">Records Dashboard</h1>
         <Button
           variant="ghost"
           onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
@@ -55,6 +55,9 @@ export default function App() {
             <Card key={r.id} className="rounded-xl shadow hover:shadow-lg transition">
               <CardContent className="p-4">
                 <div className="font-semibold">{r.item_name}</div>
+                <div className="bg-blue-500 text-white p-6 rounded-xl shadow-lg">
+  This should be a styled Tailwind box!
+</div>
                 <div className="text-xs text-gray-600">{r.model} | SN: {r.serial_number}</div>
                 <div className="text-xs text-gray-600">Order: {r.order_number}</div>
                 <div className="text-xs text-gray-600">Purchased: {r.date_purchased}</div>
