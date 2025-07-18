@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ../backend
+    ports:
+      - "8000:8000"
+    networks:
+      - internal
+  frontend:
+    build: ../frontend
+    ports:
+      - "8050:8050"
+    networks:
+      - internal
+networks:
+  internal:
+    driver: bridge

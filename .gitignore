@@ -1,0 +1,13 @@
+# Python
+backend/__pycache__/
+*.pyc
+venv/
+# Node
+frontend/node_modules/
+# Environment
+.env
+# DB/data
+infra/secrets/
+# IDE
+.vscode/
+.idea/
