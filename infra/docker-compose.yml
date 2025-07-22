@@ -1,10 +1,26 @@
 services:
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: testuser
+      POSTGRES_PASSWORD: password2020!!
+      POSTGRES_DB: mydatabase_test
+    ports:
+      - "5432:5432"
+    networks:
+      - internal
+    volumes:
+      - db_data:/var/lib/postgresql/data
   backend:
     build: ../backend
     ports:
       - "8000:8000"
     networks:
       - internal
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+psycopg2://testuser:password2020!!@db:5432/mydatabase_test
   frontend:
     build: ../frontend
     ports:
@@ -14,3 +30,6 @@ services:
 networks:
   internal:
     driver: bridge
+
+volumes:
+  db_data:
