@@ -1,4 +1,4 @@
-from sqlachemy import Column, Integer, String, Date, DateTime, ForeignKey, Text
+from sqlalchemy import Column, Integer, String, Date, DateTime, ForeignKey, Text
 from sqlalchemy.orm import relationship, declarative_base
 
 Base = declarative_base()
@@ -26,14 +26,14 @@ class VendorRecord(Base):
     created_at = Column(DateTime, nullable=False, default=Column(DateTime, server_default='CURRENT_TIMESTAMP'))
     updated_at = Column(DateTime, nullable=False, default=Column(DateTime, server_default='CURRENT_TIMESTAMP', onupdate='CURRENT_TIMESTAMP'))
     returns = relationship("ReturnRecord", back_populates="vendor_record")
-    auidit_logs = relationship("AuditLog", back_populates="vendor_record")
+    audit_logs = relationship("AuditLog", back_populates="vendor_record")
 
 
 class ReturnRecord(Base):
     __tablename__ = "return_items"
     id = Column(Integer, primary_key=True)
     vendor_record_id = Column(Integer, ForeignKey('vendor_items.id'), nullable=False)
-    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
+    user_id = Column(Integer, ForeignKey('users.emp_id'), nullable=False)
     return_date = Column(Date, nullable=False)
     barcode = Column(String, nullable=False)
     status = Column(String, nullable=False)
@@ -65,7 +65,7 @@ class AuditLog(Base):
     details = Column(Text, nullable=True)
     timestamp = Column(DateTime, nullable=False, default=Column(DateTime, server_default='CURRENT_TIMESTAMP'))
     user = relationship("User", back_populates="audit_logs")
-    vendor_record = relationship("VendorRecord", back_populates="auidit_logs")
+    vendor_record = relationship("VendorRecord", back_populates="audit_logs")
 
 
 
