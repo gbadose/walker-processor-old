@@ -6,6 +6,7 @@ venv/
 frontend/node_modules/
 # Environment
 .env
+.env.prod   
 # DB/data
 infra/secrets/
 # IDE

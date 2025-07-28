@@ -2,9 +2,9 @@ services:
   db:
     image: postgres:latest
     environment:
-      POSTGRES_USER: testuser
-      POSTGRES_PASSWORD: password2020!!
-      POSTGRES_DB: mydatabase_test
+      POSTGRES_USER: ${POSTGRES_USER:-devuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpass}
+      POSTGRES_DB: ${POSTGRES_DB:-dev_db}
     ports:
       - "5432:5432"
     networks:
@@ -20,7 +20,7 @@ services:
     depends_on:
       - db
     environment:
-      DATABASE_URL: postgresql+psycopg2://testuser:password2020!!@db:5432/mydatabase_test
+      - DATABASE_URL
   frontend:
     build: ../frontend
     ports:
