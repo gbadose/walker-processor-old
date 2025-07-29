@@ -1,6 +1,11 @@
-# Python Dockerfile for FastAPI applicatio
-FROM python:3.11-slim
+# Python Dockerfile for FastAPI application
+FROM python:3.11-slim-bookworm
 
+
+
+RUN apt-get update && apt-get install -y \ 
+    postgresql-client \ 
+    grep && rm -rf /var/lib/apt/lists/*
 # Set directory
 WORKDIR /app
 
@@ -13,3 +18,4 @@ COPY . .
 
 # Default command to run the application
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
