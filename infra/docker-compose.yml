@@ -34,6 +34,20 @@ services:
       - "8050:8050"
     networks:
       - internal
+  worker:
+    build: ../backend
+    command: ["python", "app/worker.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DELL_API_URL=https://api.dell.com/v1/purchases
+      - DELL_API_KEY=YOUR_REAL_KEY
+      - DATABASE_URL: ${DATABASE_URL}
+      - MOCK_MODE=true
+    networks:
+      - internal
+    
 networks:
   internal:
     driver: bridge
